@@ -89,7 +89,7 @@ class SarvamTts @Inject constructor(@ApplicationContext private val context: Con
 
     /** Short connectivity / key test for Settings. */
     suspend fun test(apiKey: String, voice: String): Boolean =
-        runCatching { withTimeout(25_000) { post(apiKey, body("ভেলক্স প্রস্তুত।", voice)).size > 2_000 } }
+        runCatching { withTimeout(25_000) { post(apiKey, body("জানু প্রস্তুত।", voice)).size > 2_000 } }
             .onFailure { lastError = it.message ?: "unreachable" }
             .getOrDefault(false)
 

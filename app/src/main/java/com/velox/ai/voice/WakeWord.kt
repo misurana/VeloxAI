@@ -2,8 +2,8 @@ package com.velox.ai.voice
 
 /**
  * Wake-word gate: when enabled, a spoken sentence is only treated as a command if it
- * addresses the assistant by name ("Hey Velox, turn on the flashlight").
- * Matching is fuzzy (Levenshtein) so "Vellox" / "Belox" still work; [sensitivity]
+ * addresses the assistant by name ("Hey Jaanu, turn on the flashlight").
+ * Matching is fuzzy (Levenshtein) so "Janu" / "Jaanoo" still work; [sensitivity]
  * 0.3 = lenient … 1.0 = exact.
  */
 object WakeWord {

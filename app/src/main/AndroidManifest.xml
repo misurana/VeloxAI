@@ -90,7 +90,7 @@
         android:label="@string/app_name"
         android:supportsRtl="true"
         android:hardwareAccelerated="true"
-        android:theme="@style/Theme.Velox.Splash"
+        android:theme="@style/Theme.Jaanu.Splash"
         tools:targetApi="34">
 
         <activity
@@ -120,7 +120,7 @@
                 android:resource="@xml/accessibility_service_config" />
         </service>
 
-        <!-- Keeps Velox alive while the app is minimised / screen is off -->
+        <!-- Keeps Jaanu alive while the app is minimised / screen is off -->
         <service
             android:name=".service.AgentForegroundService"
             android:exported="false"

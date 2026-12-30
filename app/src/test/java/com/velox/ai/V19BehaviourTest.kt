@@ -90,7 +90,7 @@ class V19BehaviourTest {
         val c = SkillFolder.parse("---\r\nname: Coder\r\nid: coder\r\n---\r\n# Coder\r\n", "coder")!!
         assertEquals("coder", c.id); assertEquals("Coder", c.name); assertEquals("", c.content)
         // the built-in file is recognised but its text is not loaded (the app owns the built-in rules)
-        val d = SkillFolder.parse("---\nname: Velox assistant\nid: builtin\nbuiltin: true\n---\n# Velox assistant\n\n## Instructions\n\nYou are …\n", "velox-assistant")!!
+        val d = SkillFolder.parse("---\nname: Jaanu assistant\nid: builtin\nbuiltin: true\n---\n# Jaanu assistant\n\n## Instructions\n\nYou are …\n", "velox-assistant")!!
         assertTrue(d.builtin); assertEquals("builtin", d.id); assertEquals("", d.content)
         assertNull(SkillFolder.parse("---\nname: \n---\n\n\n", "empty"))
         assertNull(SkillFolder.parse("", "empty"))
@@ -99,7 +99,7 @@ class V19BehaviourTest {
     @Test fun `file names are slugs and the built-in file is special`() {
         assertEquals("bangla-tutor.md", SkillFolder.fileName("Bangla tutor"))
         assertEquals("my_skill.md", SkillFolder.fileName("my_skill"))
-        assertEquals("velox-assistant.md", SkillFolder.fileName(InstructionProfile.BUILTIN_ID))
+        assertEquals("jaanu-assistant.md", SkillFolder.fileName(InstructionProfile.BUILTIN_ID))
         assertEquals("skill.md", SkillFolder.fileName("***"))
         assertTrue(SkillFolder.isSkillFile("Creativity.MD"))
         assertFalse(SkillFolder.isSkillFile(SkillFolder.README_NAME))
@@ -136,7 +136,7 @@ class V19BehaviourTest {
             root.resolve("night").mkdirs()                               // a folder with a single differently named .md file
             root.resolve("night").resolve("night-owl.md").writeText("# Night owl\nShort answers.")
             root.resolve(SkillFolder.README_NAME).writeText("ignore me")
-            root.resolve(SkillFolder.BUILTIN_FILE).writeText("---\nname: Velox assistant\nid: builtin\nbuiltin: true\n---\n# Velox assistant")
+            root.resolve(SkillFolder.BUILTIN_FILE).writeText("---\nname: Jaanu assistant\nid: builtin\nbuiltin: true\n---\n# Jaanu assistant")
             root.resolve("photo.png").writeBytes(byteArrayOf(1))
             val files = SkillFolder.skillFiles(root).map { it.name }
             assertEquals(listOf("SKILL.md", "coder.md", "night-owl.md"), files)
@@ -154,7 +154,7 @@ class V19BehaviourTest {
         assertTrue(readme.contains("name:"))
         assertTrue(readme.contains(".md"))
         val builtIn = SkillFolder.render(InstructionProfile.BUILTIN.copy(content = DEFAULT_SYSTEM_PROMPT))
-        assertTrue(builtIn.startsWith("---\nname: Velox assistant\nid: builtin\nbuiltin: true\n---"))
+        assertTrue(builtIn.startsWith("---\nname: Jaanu assistant\nid: builtin\nbuiltin: true\n---"))
         assertTrue(builtIn.contains(DEFAULT_SYSTEM_PROMPT.trim().take(200)))
     }
 }

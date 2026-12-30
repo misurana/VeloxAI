@@ -236,7 +236,7 @@ class ToolExecutor @Inject constructor(
     private fun switchInstructions(name: String): String {
         val q = name.trim()
         val list = prefs.current.instructionProfiles
-        if (q.isEmpty() || q.equals("default", true) || q.equals("builtin", true) || q.equals("velox assistant", true)) {
+        if (q.isEmpty() || q.equals("default", true) || q.equals("builtin", true) || q.equals("jaanu assistant", true)) {
             prefs.update { it.copy(activeInstructionId = com.velox.ai.data.prefs.InstructionProfile.BUILTIN_ID) }
             return "OK: Switched back to the built-in assistant. Confirm in a few words."
         }

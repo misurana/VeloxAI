@@ -37,7 +37,7 @@ fun buildSystemPrompt(settings: UserSettings, memoryNote: String = ""): String {
     } ?: ""
     return (settings.systemPrompt + profileBlock + personalisationBlock(settings))
         .replace("{memoryBlock}", memoryBlock)
-        .replace("{assistantName}", settings.assistantName.ifBlank { "Velox" })
+        .replace("{assistantName}", settings.assistantName.ifBlank { "Jaanu" })
         .replace("{userNameClause}", userClause)
         .replace("{userName}", settings.userName)
         .replace("{languageRule}", languageRule)
@@ -79,8 +79,8 @@ fun speechFriendly(text: String, maxChars: Int = 900): String = text
  */
 fun normalizeUtterance(raw: String): String {
     var s = raw.trim()
-    s = Regex("(?i)^(hey|hi|hello|ok|okay|yo|এই|হ্যালো|ওই|আরে)\\s+(velox|ভেলক্স|ভেলক্স এআই|assistant|অ্যাসিস্ট্যান্ট)[,!.]?\\s*").replace(s, "")
-    s = Regex("(?i)^(velox|ভেলক্স)[,!]\\s*").replace(s, "")
+    s = Regex("(?i)^(hey|hi|hello|ok|okay|yo|এই|হ্যালো|ওই|আরে)\\s+(jaanu|জানু|assistant|অ্যাসিস্ট্যান্ট)[,!.]?\\s*").replace(s, "")
+    s = Regex("(?i)^(jaanu|জানু)[,!]\\s*").replace(s, "")
     s = Regex("(?i)\b(please|pls|kindly|দয়া করে|অনুগ্রহ করে)\b").replace(s, " ")
     s = Regex("(?i)\b(um+|uh+|hmm+|er+)\b").replace(s, " ")
     // Bangla / Arabic-Indic digits → ASCII so numbers in commands parse

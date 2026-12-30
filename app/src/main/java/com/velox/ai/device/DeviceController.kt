@@ -246,7 +246,7 @@ class DeviceController @Inject constructor(
     fun copyToClipboard(text: String): String {
         if (text.isBlank()) return err("Nothing to copy.")
         val cm = context.getSystemService(ClipboardManager::class.java) ?: return err("No clipboard service available.")
-        return runCatching { cm.setPrimaryClip(ClipData.newPlainText("Velox AI", text)); ok("Copied to the clipboard.") }
+        return runCatching { cm.setPrimaryClip(ClipData.newPlainText("Jaanu", text)); ok("Copied to the clipboard.") }
             .getOrElse { err("Could not copy (${it.javaClass.simpleName}).") }
     }
 
@@ -529,7 +529,7 @@ class DeviceController @Inject constructor(
             nm.setInterruptionFilter(if (on) android.app.NotificationManager.INTERRUPTION_FILTER_PRIORITY else android.app.NotificationManager.INTERRUPTION_FILTER_ALL)
             ok("Do Not Disturb turned ${if (on) "on" else "off"}.")
         } else if (openSettings(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS)) {
-            ok("Opened Do Not Disturb access settings – allow Velox AI to change it.")
+            ok("Opened Do Not Disturb access settings – allow Jaanu to change it.")
         } else err("Do Not Disturb access not granted.")
     }
 
@@ -540,7 +540,7 @@ class DeviceController @Inject constructor(
         } else {
             val intent = Intent(Settings.ACTION_MANAGE_WRITE_SETTINGS, Uri.parse("package:${appContext.packageName}"))
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            if (start(intent)) ok("Opened 'Modify system settings' – allow Velox AI to change rotation.")
+            if (start(intent)) ok("Opened 'Modify system settings' – allow Jaanu to change rotation.")
             else err("Modify system settings access not granted.")
         }
     }

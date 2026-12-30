@@ -47,7 +47,7 @@ data class InstructionProfile(
 ) {
     companion object {
         const val BUILTIN_ID = "builtin"
-        val BUILTIN = InstructionProfile(id = BUILTIN_ID, name = "Velox assistant", content = "", builtin = true)
+        val BUILTIN = InstructionProfile(id = BUILTIN_ID, name = "Jaanu assistant", content = "", builtin = true)
         fun newId(): String = "p" + System.currentTimeMillis().toString(36) + (0..999).random()
     }
 }

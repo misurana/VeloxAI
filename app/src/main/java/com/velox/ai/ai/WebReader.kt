@@ -26,7 +26,7 @@ object WebReader {
         if (!url.substringAfter("://").contains('.')) return@withContext "ERROR: \"$rawUrl\" does not look like a web address."
         val request = Request.Builder()
             .url(url)
-            .header("User-Agent", "Mozilla/5.0 (Linux; Android 14; Pixel) VeloxAI/1.3")
+            .header("User-Agent", "Mozilla/5.0 (Linux; Android 14; Pixel) Jaanu/1.3")
             .header("Accept", "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8")
             .header("Accept-Language", "en, bn;q=0.8")
             .build()
@@ -55,7 +55,7 @@ object WebReader {
         val url = rawUrl.trim().let { if (it.startsWith("http://") || it.startsWith("https://")) it else "https://$it" }
         val request = Request.Builder()
             .url(url)
-            .header("User-Agent", "Mozilla/5.0 (Linux; Android 14; Pixel) VeloxAI/1.3")
+            .header("User-Agent", "Mozilla/5.0 (Linux; Android 14; Pixel) Jaanu/1.3")
             .header("Accept", "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8")
             .header("Accept-Language", "en, bn;q=0.8")
             .build()

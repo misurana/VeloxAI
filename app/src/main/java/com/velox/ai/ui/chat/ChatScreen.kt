@@ -349,7 +349,7 @@ private fun EmptyState(onPick: (String) -> Unit) {
     ) {
         AudioReactiveOrb(amplitude = 0f, isActive = false, modifier = Modifier.size(96.dp))
         Spacer(Modifier.height(18.dp))
-        Text("Ask Velox anything", style = MaterialTheme.typography.titleMedium)
+        Text("Ask Jaanu anything", style = MaterialTheme.typography.titleMedium)
         Text("Commands run as real tool calls on your device — every step is logged below the reply.", style = MaterialTheme.typography.bodySmall, color = ext.textSecondary, modifier = Modifier.padding(horizontal = 32.dp, vertical = 8.dp))
         Spacer(Modifier.height(14.dp))
         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {

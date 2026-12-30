@@ -8,7 +8,7 @@ import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
 /**
- * The automation "hands" of Velox AI. The service itself stays passive: it only registers
+ * The automation "hands" of Jaanu. The service itself stays passive: it only registers
  * itself in the shared [AccessibilityBridge] and tracks the foreground package.
  * All node inspection / gestures are driven on demand by [AccessibilityBridge].
  */

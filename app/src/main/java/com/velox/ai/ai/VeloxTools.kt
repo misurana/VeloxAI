@@ -3,7 +3,7 @@ package com.velox.ai.ai
 import kotlinx.serialization.json.JsonObject
 
 /**
- * The "hands" Velox exposes to Gemini. Gemini (the brain) picks one of these function
+ * The "hands" Jaanu exposes to Gemini. Gemini (the brain) picks one of these function
  * declarations; [ToolExecutor] runs the matching Kotlin code on-device and returns a
  * short textual result that is fed back to the model.
  */

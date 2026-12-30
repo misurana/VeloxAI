@@ -578,7 +578,7 @@ class AccessibilityBridge @Inject constructor(private val overlay: KillSwitchOve
         val s = service ?: return false
         val clipboard = s.getSystemService(ClipboardManager::class.java) ?: return false
         return runCatching {
-            clipboard.setPrimaryClip(ClipData.newPlainText("velox", text))
+            clipboard.setPrimaryClip(ClipData.newPlainText("jaanu", text))
             node.performAction(AccessibilityNodeInfo.ACTION_PASTE)
         }.getOrDefault(false)
     }

@@ -200,7 +200,7 @@ class TextToSpeechManager @Inject constructor(
      *  * Every later reply tries the pinned engine FIRST, with extra retries, so the assistant never
      *    sounds like someone else. Only when the pinned engine is really unreachable is another
      *    engine used for that single reply (and the print is kept, so the next reply returns to it).
-     *  * Natural order before a print exists: Velox voice (built-in) → Gemini TTS → Google voice → phone voice.
+     *  * Natural order before a print exists: Jaanu voice (built-in) → Gemini TTS → Google voice → phone voice.
      */
     fun speak(text: String, flush: Boolean = true) {
         val clean = text.trim().take(4000)
@@ -377,7 +377,7 @@ class TextToSpeechManager @Inject constructor(
 
     /**
      * Engine chain for one piece of text. Order: pinned engine first (if still enabled), then the
-     * natural order – built-in Velox voice → Gemini TTS → Google voice → phone voice.
+     * natural order – built-in Jaanu voice → Gemini TTS → Google voice → phone voice.
      * Returns the engine that spoke (null = nothing could).
      */
     private suspend fun speakText(clean: String, flush: Boolean, s: UserSettings): String? {
@@ -450,7 +450,7 @@ class TextToSpeechManager @Inject constructor(
     }
 
     /**
-     * Built-in Velox voice. One neural voice per sentence: the Bangla voice when the sentence is
+     * Built-in Jaanu voice. One neural voice per sentence: the Bangla voice when the sentence is
      * (mostly) Bangla – it reads embedded English words fine – and the English voice otherwise.
      */
     /** Bangla (also Bangla with embedded English words) – decides which voice / engine speaks a sentence. */
@@ -476,7 +476,7 @@ class TextToSpeechManager @Inject constructor(
         val ready = takePrefetch(ENGINE_EDGE, voice, clean)
         val ok = if (ready != null) edge.playPrepared(ready) { _speaking.value = it } else edge.speak(clean, voice) { _speaking.value = it }
         if (ok) {
-            _lastEngine.value = "Velox voice · ${EdgeVoices.label(voice).substringBefore(" ·")} (built-in neural)"
+            _lastEngine.value = "Jaanu voice · ${EdgeVoices.label(voice).substringBefore(" ·")} (built-in neural)"
             _missingLanguage.value = null
         }
         return ok
@@ -489,7 +489,7 @@ class TextToSpeechManager @Inject constructor(
     }
 
     /** Built-in voice availability check (Settings). */
-    suspend fun testEdgeVoice(): Boolean = edge.test(prefs.current.edgeEnVoice).also { if (!it) _lastEngine.value = "Velox voice · unreachable – ${edge.lastError ?: "no answer"}" }
+    suspend fun testEdgeVoice(): Boolean = edge.test(prefs.current.edgeEnVoice).also { if (!it) _lastEngine.value = "Jaanu voice · unreachable – ${edge.lastError ?: "no answer"}" }
 
     /** Settings button: speaks a short Bangla line with the Sarvam studio voice. */
     suspend fun testSarvamVoice(): Boolean {

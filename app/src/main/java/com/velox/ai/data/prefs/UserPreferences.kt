@@ -87,7 +87,7 @@ data class UserSettings(
     /** Fast replies: disables model "thinking" on Flash models (lower latency, slightly less accuracy). Off = accuracy first. */
     val fastMode: Boolean = false,
     // B. Persona
-    val assistantName: String = "Velox",
+    val assistantName: String = "Jaanu",
     val userName: String = "",
     /** Bilingual by default: the assistant mirrors whichever language the user types/speaks. */
     val language: LanguagePref = LanguagePref.BILINGUAL,
@@ -115,7 +115,7 @@ data class UserSettings(
     val lockedVoice: String = PremiumVoices.DEFAULT,
     /** Offline fallback: only a male phone voice is used – one fixed voice per language, fixed pitch. */
     val maleVoiceOnly: Boolean = true,
-    /** Built-in "Velox voice" (neural, no key): first in the chain. */
+    /** Built-in "Jaanu voice" (neural, no key): first in the chain. */
     val edgeVoice: Boolean = true,
     val edgeBnVoice: String = com.velox.ai.voice.EdgeVoices.DEFAULT_BN,
     val edgeEnVoice: String = com.velox.ai.voice.EdgeVoices.DEFAULT_EN,
@@ -818,7 +818,7 @@ class UserPreferences @Inject constructor(@ApplicationContext context: Context) 
         apiKey = prefs.getString(KEY_API_KEY, "") ?: "",
         model = migrateModel(prefs.getString(KEY_MODEL, GeminiModels.FLASH) ?: GeminiModels.FLASH),
         fastMode = prefs.getBoolean(KEY_FAST_MODE, false),
-        assistantName = prefs.getString(KEY_ASSISTANT_NAME, "Velox") ?: "Velox",
+        assistantName = prefs.getString(KEY_ASSISTANT_NAME, "Jaanu")?.takeUnless { it == "Velox" || it == "Velox AI" } ?: "Jaanu",
         userName = prefs.getString(KEY_USER_NAME, "") ?: "",
         language = enumOrDefault(prefs.getString(KEY_LANGUAGE, null), LanguagePref.BILINGUAL),
         systemPrompt = if (prefs.getInt(KEY_PROMPT_VERSION, 0) < PROMPT_VERSION) DEFAULT_SYSTEM_PROMPT
@@ -905,7 +905,7 @@ class UserPreferences @Inject constructor(@ApplicationContext context: Context) 
         if (from >= SETTINGS_VERSION) return s
         var m = s
         if (from < 11) {
-            // v1.10: the built-in Velox voice leads the chain; a voice change must take effect at once,
+            // v1.10: the built-in Jaanu voice leads the chain; a voice change must take effect at once,
             // so the old engine print is dropped and the "locked" Gemini voice follows the chosen one.
             m = m.copy(voicePrintEngine = "", voicePrintVoice = "", voicePrintLang = "", lockedVoice = m.premiumVoiceName)
         }

@@ -48,7 +48,7 @@ sealed class PermissionItem(
     ) : PermissionItem(id, title, description, group)
 }
 
-/** Every Android permission Velox AI can use – nothing hidden. Users enable what they want. */
+/** Every Android permission Jaanu can use – nothing hidden. Users enable what they want. */
 object PermissionCatalog {
 
     val all: List<PermissionItem> = listOf(

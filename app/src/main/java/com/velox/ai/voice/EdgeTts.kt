@@ -36,7 +36,7 @@ import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
 
 /**
- * Neural voices of the "Velox voice" – Microsoft Edge's read-aloud neural voices, spoken through the
+ * Neural voices of the "Jaanu voice" – Microsoft Edge's read-aloud neural voices, spoken through the
  * public read-aloud endpoint (no account, no key). One male Bangla voice and one male English voice
  * make the assistant's own voice; both are far from the phone's local voices and from Gemini.
  */
@@ -70,7 +70,7 @@ object EdgeVoices {
 }
 
 /**
- * The built-in "Velox voice": neural text-to-speech through Microsoft Edge's public read-aloud
+ * The built-in "Jaanu voice": neural text-to-speech through Microsoft Edge's public read-aloud
  * websocket. Returns MP3 (24 kHz mono); no API key. Experimental: the endpoint is unofficial and
  * may be unreachable from some networks – every call fails fast so the next engine can take over.
  */
@@ -120,7 +120,7 @@ class EdgeTts @Inject constructor(@ApplicationContext private val context: Conte
 
     /** Short connectivity test for Settings. */
     suspend fun test(voice: String = EdgeVoices.DEFAULT_EN): Boolean =
-        runCatching { withTimeout(15_000) { synthesize("Velox is ready.", voice).size > 1000 } }.getOrDefault(false)
+        runCatching { withTimeout(15_000) { synthesize("Jaanu is ready.", voice).size > 1000 } }.getOrDefault(false)
 
     /** One websocket round trip: config → text → audio chunks until `Path:turn.end`. */
     private suspend fun synthesize(text: String, voice: String): ByteArray {

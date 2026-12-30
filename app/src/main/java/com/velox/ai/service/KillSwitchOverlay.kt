@@ -41,7 +41,7 @@ class KillSwitchOverlay @Inject constructor(
             gravity = Gravity.CENTER
             elevation = 10f
             background = ring(busy)
-            contentDescription = "Stop Velox agent"
+            contentDescription = "Stop Jaanu agent"
             setOnClickListener { controller.stopAgent() }
         }
         val params = WindowManager.LayoutParams(

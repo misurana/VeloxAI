@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="design/velox_logo_mark_transparent.png" alt="Velox AI" width="150" />
+  <img src="design/velox_logo_mark_transparent.png" alt="Jaanu" width="150" />
 </p>
 
-<h1 align="center">Velox AI</h1>
+<h1 align="center">Jaanu</h1>
 
 <p align="center">
   <b>A voice-first, screen-aware AI assistant for Android.</b><br/>
@@ -27,7 +27,7 @@
   <a href="#-app-information">App information</a>
 </p>
 
-<img src="docs/demo.gif" alt="Velox AI demo — home orb, voice chat with screen automation, messaging with a confirmation card, memory, background browser, Markdown skills, the floating face, settings and the safety gate" width="100%" />
+<img src="docs/demo.gif" alt="Jaanu demo — home orb, voice chat with screen automation, messaging with a confirmation card, memory, background browser, Markdown skills, the floating face, settings and the safety gate" width="100%" />
 
 <p align="center"><sub>
   Animated preview rendered from the app's UI design ·
@@ -214,7 +214,7 @@ geometry, fuzzy / Banglish matching, search-text handling, the skills-folder par
 
 | | |
 |---|---|
-| **App** | Velox AI — a voice-first, screen-aware AI assistant for Android |
+| **App** | Jaanu — a voice-first, screen-aware AI assistant for Android |
 | **Status** | **Initial release** — the first public version of the app |
 | **Version** | `1.19.0` (versionCode `20`) |
 | **Package** | `com.velox.ai` (debug builds: `com.velox.ai.debug`) |
@@ -225,11 +225,11 @@ geometry, fuzzy / Banglish matching, search-text handling, the skills-folder par
 | **Permissions** | Microphone, Accessibility (screen reading and control), Display over other apps, Phone, SMS, Contacts, Notifications — each optional, granted in the app |
 | **Data** | Keys, memory, history and settings stay on the device (Room + Keystore-encrypted preferences) |
 | **Build type** | Debug-signed for testing; the release build uses `com.velox.ai` and a release keystore |
-| **Developer** | TribhujBhai — [t.me/TribhujBhai](https://t.me/TribhujBhai) |
+| **Original developer** | TribhujBhai — [t.me/TribhujBhai](https://t.me/TribhujBhai) |
 
 Build it from source with the steps above — the result is exactly this app.
 
-## 👤 Developer
+## 👤 Original developer
 
 **TribhujBhai** — [t.me/TribhujBhai](https://t.me/TribhujBhai)
 
@@ -241,4 +241,4 @@ No open-source license has been chosen yet — the code is published for referen
 
 ---
 
-<p align="center"><sub>Velox AI · v1.19.0 (versionCode 20) · Kotlin · Jetpack Compose · Hilt · Gemini</sub></p>
+<p align="center"><sub>Jaanu · v1.19.0 (versionCode 20) · Kotlin · Jetpack Compose · Hilt · Gemini</sub></p>

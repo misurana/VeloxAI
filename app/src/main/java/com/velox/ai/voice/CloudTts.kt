@@ -67,7 +67,7 @@ class CloudTts @Inject constructor(@ApplicationContext private val context: Cont
     private suspend fun download(text: String, lang: String): ByteArray? = withContext(Dispatchers.IO) {
         runCatching {
             val url = "https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=$lang&q=${URLEncoder.encode(text, "UTF-8")}"
-            val request = Request.Builder().url(url).header("User-Agent", "Mozilla/5.0 (Linux; Android 14) VeloxAI/1.6").build()
+            val request = Request.Builder().url(url).header("User-Agent", "Mozilla/5.0 (Linux; Android 14) Jaanu/1.6").build()
             http.newCall(request).execute().use { resp ->
                 if (!resp.isSuccessful) return@use null
                 val body = resp.body?.bytes() ?: return@use null

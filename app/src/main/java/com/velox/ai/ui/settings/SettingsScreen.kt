@@ -164,7 +164,7 @@ private val HUB = listOf(
     HubItem(SettingsRoutes.DATA, Icons.Rounded.Storage, "Routines & data", "Saved routines · chat history · emergency stop"),
     HubItem(SettingsRoutes.MEMORY, Icons.Rounded.Psychology, "Memory", "Facts the assistant remembers"),
     HubItem(SettingsRoutes.SESSIONS, Icons.Rounded.History, "Live sessions", "Realtime-saved voice conversations"),
-    HubItem(SettingsRoutes.ABOUT, Icons.Rounded.Info, "About & developer", "Velox AI · Riad Bhai · Tech Method · user guide · privacy · help"),
+    HubItem(SettingsRoutes.ABOUT, Icons.Rounded.Info, "About & developer", "Jaanu · Riad Bhai · Tech Method · user guide · privacy · help"),
 )
 
 private fun hubItem(route: String): HubItem = HUB.first { it.route == route }
@@ -192,7 +192,7 @@ fun SettingsScreen(onOpen: (String) -> Unit, vm: SettingsViewModel = hiltViewMod
         item {
             Column(Modifier.padding(bottom = 4.dp)) {
                 Text("Control Center", style = MaterialTheme.typography.headlineMedium, color = MaterialTheme.colorScheme.onSurface)
-                Text("Everything Velox can do — tap an area to open its page.", style = MaterialTheme.typography.bodyMedium, color = ext.textSecondary)
+                Text("Everything Jaanu can do — tap an area to open its page.", style = MaterialTheme.typography.bodyMedium, color = ext.textSecondary)
                 Spacer(Modifier.height(6.dp))
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     PulsingDot(color = if (running) ext.emerald else ext.textSecondary)
@@ -544,7 +544,7 @@ private fun VoiceSection(settings: UserSettings, voices: List<android.speech.tts
         subtitle = "Realtime voice · text-to-speech · speech-to-text · wake word",
     ) {
         SectionLabel("Voice test")
-        var sample by rememberSaveable { mutableStateOf("নমস্কার, আমি ভেলক্স। আজ আপনার কী সাহায্য করতে পারি?") }
+        var sample by rememberSaveable { mutableStateOf("নমস্কার, আমি জানু। আজ আপনার কী সাহায্য করতে পারি?") }
         VeloxTextField(value = sample, onValueChange = { sample = it.take(200) }, label = "Sample text", supportingText = "Hear the voice: studio voice (Gemini TTS, your key) → fixed male phone voice (offline). Always male, always the same.")
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             GradientButton("Speak sample", { vm.testVoice(sample) }, height = 44.dp, icon = Icons.Rounded.VolumeUp)
@@ -562,7 +562,7 @@ private fun VoiceSection(settings: UserSettings, voices: List<android.speech.tts
             subtitle = when (printEngine) {
                 "gemini" -> "${settings.voicePrintVoice.ifBlank { settings.lockedVoice }} · Gemini TTS – one studio voice for Bangla and English"
                 "sarvam" -> "Sarvam studio (${SarvamVoices.label(settings.voicePrintVoice).substringBefore(" ·")}) · human-like Bangla"
-                "edge" -> "Velox voice (${settings.voicePrintVoice}) · built-in neural"
+                "edge" -> "Jaanu voice (${settings.voicePrintVoice}) · built-in neural"
                 "cloud" -> "Google voice (${settings.voicePrintLang}) · no key needed"
                 "device" -> "Phone voice (${settings.voicePrintLang.ifBlank { "auto" }}) · offline"
                 else -> "The first reply you hear is detected and kept for good – later replies never switch to another voice."
@@ -596,9 +596,9 @@ private fun VoiceSection(settings: UserSettings, voices: List<android.speech.tts
                 }
                 Spacer(Modifier.width(12.dp))
                 Column(Modifier.weight(1f)) {
-                    Text("Velox voice · built-in neural · male", style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurface)
+                    Text("Jaanu voice · built-in neural · male", style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurface)
                     Text(
-                        (if (settings.sarvamApiKey.isNotBlank()) "Bangla: ${SarvamVoices.label(settings.sarvamVoice).substringBefore(" ·")} (Sarvam studio · human-like) → fallback Velox voice ${EdgeVoices.label(settings.edgeBnVoice).substringBefore(" ·")} · " else "Bangla: ${EdgeVoices.label(settings.edgeBnVoice).substringBefore(" ·")} · ") +
+                        (if (settings.sarvamApiKey.isNotBlank()) "Bangla: ${SarvamVoices.label(settings.sarvamVoice).substringBefore(" ·")} (Sarvam studio · human-like) → fallback Jaanu voice ${EdgeVoices.label(settings.edgeBnVoice).substringBefore(" ·")} · " else "Bangla: ${EdgeVoices.label(settings.edgeBnVoice).substringBefore(" ·")} · ") +
                             "English: ${EdgeVoices.label(settings.edgeEnVoice).substringBefore(" ·")}  →  fallback: " +
                             (if (settings.premiumVoice) "Gemini ${PremiumVoices.label(settings.premiumVoiceName).substringBefore(" ·")}" else "") + " → phone $deviceSummary",
                         style = MaterialTheme.typography.bodySmall, color = ext.textSecondary,
@@ -648,7 +648,7 @@ private fun VoiceSection(settings: UserSettings, voices: List<android.speech.tts
                 }
             }
         }
-        SettingRow("1 · Velox voice (built-in)", "${settings.assistantName}'s own neural voice · Bangla + English · no key needed.") {
+        SettingRow("1 · Jaanu voice (built-in)", "${settings.assistantName}'s own neural voice · Bangla + English · no key needed.") {
             VeloxSwitch(settings.edgeVoice) { v -> vm.changeVoice { it.copy(edgeVoice = v) } }
         }
         AnimatedVisibility(visible = settings.edgeVoice, enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {

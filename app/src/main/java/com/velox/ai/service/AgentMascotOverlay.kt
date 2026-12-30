@@ -50,7 +50,7 @@ import kotlin.math.sqrt
 enum class MascotButton(val id: String, val label: String, val short: String) {
     STOP("stop", "Stop the agent", "Stop"),
     HOME("home", "Go to the home screen", "Home"),
-    APP("app", "Open Velox AI", "Open app"),
+    APP("app", "Open Jaanu", "Open app"),
     MIC("mic", "Microphone on / off", "Mic"),
     CHAT("chat", "Open the chat", "Chat"),
     TORCH("torch", "Flashlight on / off", "Torch"),

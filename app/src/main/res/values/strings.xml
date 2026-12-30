@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Velox AI</string>
+    <string name="app_name">Jaanu</string>
 
-    <string name="accessibility_service_label">Velox AI Automation</string>
-    <string name="accessibility_service_description">Lets Velox AI read what is currently on your screen and perform taps, swipes and text input inside other apps so it can finish the tasks you ask for (for example: open Messenger, find a contact and send a message). Velox AI only looks at the screen while it is executing one of your commands. You can switch this off at any time in Settings → Accessibility.</string>
+    <string name="accessibility_service_label">Jaanu Automation</string>
+    <string name="accessibility_service_description">Lets Jaanu read what is currently on your screen and perform taps, swipes and text input inside other apps so it can finish the tasks you ask for (for example: open Messenger, find a contact and send a message). Jaanu only looks at the screen while it is executing one of your commands. You can switch this off at any time in Settings → Accessibility.</string>
 
-    <string name="notification_listener_label">Velox AI Notification Reader</string>
+    <string name="notification_listener_label">Jaanu Notification Reader</string>
 
-    <string name="agent_channel_name">Velox Agent</string>
-    <string name="agent_channel_description">Shows when the Velox AI agent is running in the background</string>
-    <string name="agent_notification_title">Velox AI is active</string>
+    <string name="agent_channel_name">Jaanu Agent</string>
+    <string name="agent_channel_description">Shows when the Jaanu agent is running in the background</string>
+    <string name="agent_notification_title">Jaanu is active</string>
     <string name="agent_notification_listening">Listening for your command…</string>
     <string name="agent_notification_idle">Agent active — open the app or just speak</string>
     <string name="agent_notification_thinking">Working on it…</string>

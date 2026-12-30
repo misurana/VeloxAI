@@ -20,5 +20,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Velox AI"
+rootProject.name = "Jaanu"
 include(":app")

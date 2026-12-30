@@ -36,7 +36,7 @@ import com.velox.ai.ui.components.StatusBadge
 import com.velox.ai.ui.theme.VeloxTheme
 
 /**
- * A-to-Z permission dashboard. Every capability Velox uses is listed with a live status badge
+ * A-to-Z permission dashboard. Every capability Jaanu uses is listed with a live status badge
  * and a Grant button that opens the exact system screen. Status is re-verified whenever the
  * user returns to the app (ON_RESUME). Everything is voluntary – nothing is requested on launch.
  */

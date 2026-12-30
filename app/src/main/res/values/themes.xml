@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Day: light status-bar icons on a light window. Night variant below flips it. -->
-    <style name="Theme.Velox" parent="Theme.Material3.DayNight.NoActionBar">
+    <style name="Theme.Jaanu" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="android:windowBackground">@color/window_bg</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
@@ -10,10 +10,10 @@
     </style>
 
     <!-- Cold-start system splash (androidx.core.splashscreen) -->
-    <style name="Theme.Velox.Splash" parent="Theme.SplashScreen">
+    <style name="Theme.Jaanu.Splash" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">@color/window_bg</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/ic_velox_mark</item>
         <item name="windowSplashScreenAnimationDuration">600</item>
-        <item name="postSplashScreenTheme">@style/Theme.Velox</item>
+        <item name="postSplashScreenTheme">@style/Theme.Jaanu</item>
     </style>
 </resources>

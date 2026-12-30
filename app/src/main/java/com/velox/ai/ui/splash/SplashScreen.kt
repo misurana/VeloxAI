@@ -92,9 +92,8 @@ fun SplashScreen(onFinished: () -> Unit) {
                     fontSize = 42.sp,
                     letterSpacing = 4.sp,
                 )
-                "VELOX".forEachIndexed { i, ch -> SplashLetter(ch, delayMs = 650L + i * 90L, style = wordmark) }
+                "JAANU".forEachIndexed { i, ch -> SplashLetter(ch, delayMs = 650L + i * 90L, style = wordmark) }
                 Spacer(Modifier.width(14.dp))
-                "AI".forEachIndexed { i, ch -> SplashLetter(ch, delayMs = 1150L + i * 90L, style = TextStyle(color = ext.accentAlt, fontWeight = FontWeight.ExtraBold, fontSize = 42.sp, letterSpacing = 4.sp)) }
             }
             AnimatedVisibility(visible = taglineIn, enter = fadeIn(tween(600)) + expandVertically(tween(600))) {
                 Text(

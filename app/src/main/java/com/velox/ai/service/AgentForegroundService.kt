@@ -40,7 +40,7 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 /**
- * Keeps Velox alive while the app is minimised or the screen is off.
+ * Keeps Jaanu alive while the app is minimised or the screen is off.
  * Owns the microphone loop: STT events → wake-word gate → routines / orchestrator.
  * Also updates the low-profile notification and shows the kill-switch overlay.
  */

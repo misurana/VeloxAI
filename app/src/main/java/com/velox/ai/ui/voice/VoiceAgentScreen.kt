@@ -190,7 +190,7 @@ fun VoiceAgentScreen(
             )
             Spacer(Modifier.height(10.dp))
             Text(
-                if (running) "Background mode active · Velox keeps listening with the screen off" else "Starting the agent keeps Velox alive in the background",
+                if (running) "Background mode active · Jaanu keeps listening with the screen off" else "Starting the agent keeps Jaanu alive in the background",
                 style = MaterialTheme.typography.labelSmall,
                 color = ext.textSecondary,
                 modifier = Modifier.align(Alignment.CenterHorizontally),

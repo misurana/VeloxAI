@@ -29,14 +29,14 @@ import java.io.File
  * The front matter (between the two `---` lines) carries the name, the id and whether the file is the
  * built-in assistant; the first `#` heading repeats the name; everything below is the instruction text
  * that is appended to the system prompt while the skill is active. `_README.md` explains the format
- * to a human and is never loaded as a skill. `velox-assistant.md` mirrors the built-in instructions
+ * to a human and is never loaded as a skill. `jaanu-assistant.md` mirrors the built-in instructions
  * (regenerated on every sync, read-only).
  */
 object SkillFolder {
     const val DIR_NAME = "skills"
     const val README_NAME = "_README.md"
-    const val BUILTIN_FILE = "velox-assistant.md"
-    private val IGNORED = setOf(README_NAME, BUILTIN_FILE, ".nomedia")
+    const val BUILTIN_FILE = "jaanu-assistant.md"
+    private val IGNORED = setOf(README_NAME, BUILTIN_FILE, "velox-assistant.md", ".nomedia")
 
     /** The creativity skill the user asked for by name – installed with the other ready-made sets. */
     val CREATIVITY = InstructionProfile(
@@ -175,18 +175,18 @@ object SkillFolder {
 
     /** The human-readable explanation of the format, kept next to the skill files. */
     fun readme(): String = """
-        # Velox AI · skills folder
+        # Jaanu · skills folder
 
         Every skill (= instruction set) is ONE Markdown file in this folder. The app reads all `.md`
         files here when it starts (or when you tap **Refresh from folder** in Settings → Instructions);
-        `_README.md` and `velox-assistant.md` are never loaded as skills.
+        `_README.md` and `jaanu-assistant.md` are never loaded as skills.
 
         ## Format of a skill file
         ```
         ---
         name: Creativity          ← shown in Settings, used by voice ("switch to the Creativity instructions")
         id: creativity            ← file id (a–z, 0–9, - and _); also the file name: creativity.md
-        builtin: false            ← only velox-assistant.md is true
+        builtin: false            ← only jaanu-assistant.md is true
         ---
         # Creativity
 
@@ -211,7 +211,7 @@ object SkillFolder {
     /**
      * Makes the folder match the app and returns the skills read back from it – or null when the folder
      * cannot be written / read (the caller then keeps the list it has):
-     *  • always refreshes `_README.md` and the built-in `velox-assistant.md` (a read-only mirror of the
+     *  • always refreshes `_README.md` and the built-in `jaanu-assistant.md` (a read-only mirror of the
      *    built-in instructions, [systemPrompt]);
      *  • only on the first run ([seed]): writes the ready-made skills and moves profiles that exist only
      *    in the old preference storage ([stored]) into files – after that the folder is the single source

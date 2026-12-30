@@ -144,7 +144,7 @@ class HomeViewModel @Inject constructor(
             }
             HomeCard.NOTIFICATIONS -> launchTool("Recent notifications", VeloxTools.READ_NOTIFICATIONS)
             HomeCard.TIMER -> viewModelScope.launch {
-                _cardOutput.value = result("Timer", device.setAlarm("timer", 0, 5, "Velox timer"))
+                _cardOutput.value = result("Timer", device.setAlarm("timer", 0, 5, "Jaanu timer"))
             }
             HomeCard.MEMORY -> _cardOutput.value = CardOutput.Text(
                 title = "What I remember",
@@ -169,8 +169,8 @@ class HomeViewModel @Inject constructor(
         val next = order[(order.indexOf(prefs.current.language) + 1) % order.size]
         prefs.update { it.copy(language = next) }
         _cardOutput.value = when (next) {
-            LanguagePref.BANGLA -> CardOutput.Text("Language", "ভাষা পরিবর্তন করা হয়েছে: বাংলা। Velox এখন বাংলায় কথা বলবে ও বুঝবে।")
-            LanguagePref.ENGLISH -> CardOutput.Text("Language", "Language set to English. Velox will listen and reply in English.")
+            LanguagePref.BANGLA -> CardOutput.Text("Language", "ভাষা পরিবর্তন করা হয়েছে: বাংলা। Jaanu এখন বাংলায় কথা বলবে ও বুঝবে।")
+            LanguagePref.ENGLISH -> CardOutput.Text("Language", "Language set to English. Jaanu will listen and reply in English.")
             LanguagePref.BILINGUAL -> CardOutput.Text("Language", "Language set to Bilingual (বাংলা + English). You can mix both languages in one sentence.")
         }
     }

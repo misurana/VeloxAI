@@ -115,12 +115,12 @@ fun AboutProfileScreen(onBack: () -> Unit) {
                         )
                     }
                     Spacer(Modifier.height(14.dp))
-                    Text("Velox AI", style = MaterialTheme.typography.headlineMedium, color = MaterialTheme.colorScheme.onSurface)
+                    Text("Jaanu", style = MaterialTheme.typography.headlineMedium, color = MaterialTheme.colorScheme.onSurface)
                     Text("Version ${BuildConfig.VERSION_NAME}", style = MaterialTheme.typography.bodyMedium, color = ext.textSecondary)
                     Spacer(Modifier.height(12.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         StatusBadge(true, "Developer · Riad Bhai")
-                        StatusBadge(true, "Provided by Tech Method")
+                        StatusBadge(true, "Original publisher · Tech Method")
                     }
                     Spacer(Modifier.height(16.dp))
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -153,13 +153,13 @@ fun AboutProfileScreen(onBack: () -> Unit) {
                     Spacer(Modifier.width(14.dp))
                     Column(Modifier.weight(1f)) {
                         Text("Riad Bhai", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
-                        Text("Developer of Velox AI · Tech Method", style = MaterialTheme.typography.bodySmall, color = ext.textSecondary)
+                        Text("Original developer · Tech Method", style = MaterialTheme.typography.bodySmall, color = ext.textSecondary)
                     }
                     StatusBadge(true, "Verified")
                 }
                 Spacer(Modifier.height(12.dp))
                 Text(
-                    "Velox AI is developed and maintained by Riad Bhai and published through Tech Method. " +
+                    "Jaanu is a renamed build of Velox AI, originally developed by Riad Bhai and published through Tech Method. " +
                         "Updates, new versions and news arrive in the Telegram channel; questions and problems go to Help & support.",
                     style = MaterialTheme.typography.bodySmall, color = ext.textSecondary,
                 )
@@ -168,7 +168,7 @@ fun AboutProfileScreen(onBack: () -> Unit) {
 
         /* ── what it can do + quick start (open) ── */
         item {
-            DocCard(Icons.Rounded.Bolt, "What Velox AI can do", "Voice · automation · answers · memory · personalisation", true, CAPABILITIES)
+            DocCard(Icons.Rounded.Bolt, "What Jaanu can do", "Voice · automation · answers · memory · personalisation", true, CAPABILITIES)
         }
         item {
             DocCard(Icons.Rounded.Send, "Quick start", "Six steps from install to the first command", true, QUICK_START)
@@ -210,8 +210,8 @@ fun AboutProfileScreen(onBack: () -> Unit) {
                     contentScale = ContentScale.Crop,
                 )
                 Spacer(Modifier.height(8.dp))
-                Text("Velox AI · Developed by Riad Bhai", style = MaterialTheme.typography.labelMedium, color = ext.textSecondary)
-                Text("Provided by Tech Method · © 2026", style = MaterialTheme.typography.labelSmall, color = ext.textSecondary)
+                Text("Original app developed by Riad Bhai", style = MaterialTheme.typography.labelMedium, color = ext.textSecondary)
+                Text("Original publisher · Tech Method · © 2026", style = MaterialTheme.typography.labelSmall, color = ext.textSecondary)
             }
         }
     }
@@ -351,11 +351,11 @@ private val PRIVACY = listOf(
 )
 
 private val TERMS = listOf(
-    "- Velox AI is provided by Tech Method, developed by Riad Bhai, “as is” for personal use on your own device.",
+    "- Jaanu is a modified build of Velox AI by Riad Bhai (Tech Method), “as is” for personal use on your own device.",
     "- You are responsible for the actions you ask the assistant to perform (messages, calls, purchases, deletions). Read every confirmation card carefully before answering Yes.",
     "- AI answers may be wrong. Verify important information; prices, news and specifications come from live web search and may change.",
-    "- Third-party services (Google, Sarvam AI, your gateway provider, and every app you control with Velox) have their own terms. Using your own key means you agree to their terms and any costs.",
-    "- Velox AI is not affiliated with Google, Meta, WhatsApp, Telegram, Messenger, YouTube, bKash, Nagad or any other app; all names and logos belong to their owners.",
+    "- Third-party services (Google, Sarvam AI, your gateway provider, and every app you control with Jaanu) have their own terms. Using your own key means you agree to their terms and any costs.",
+    "- Jaanu is not affiliated with Google, Meta, WhatsApp, Telegram, Messenger, YouTube, bKash, Nagad or any other app; all names and logos belong to their owners.",
     "- Never rely on the app in an emergency – call the emergency number directly.",
     "- Modified builds may not be redistributed under the Velox AI name. Official builds come only from the Tech Method Telegram channel.",
 )

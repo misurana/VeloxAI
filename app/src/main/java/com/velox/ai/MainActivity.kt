@@ -36,7 +36,7 @@ class MainActivity : ComponentActivity() {
     @Inject lateinit var state: AgentState
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        // Cold-start system splash (dark background + Velox mark) → hands over to the Compose splash.
+        // Cold-start system splash (dark background + Jaanu mark) → hands over to the Compose splash.
         installSplashScreen()
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()

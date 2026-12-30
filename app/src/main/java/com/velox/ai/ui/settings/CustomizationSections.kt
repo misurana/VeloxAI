@@ -147,7 +147,7 @@ fun GatewaySection(settings: UserSettings, test: ConnectionState, vm: SettingsVi
         VeloxTextField(
             settings.gatewayHeaders, { v -> vm.update { it.copy(gatewayHeaders = v) } }, label = "Extra headers (one per line)", singleLine = false, minLines = 2, maxLines = 6,
             placeholder = "api-key: xxxx\nHTTP-Referer: https://mysite.com",
-            supportingText = "Format “Name: value” each line – e.g. “x-goog-api-key: …”, “X-Title: Velox AI”.",
+            supportingText = "Format “Name: value” each line – e.g. “x-goog-api-key: …”, “X-Title: Jaanu”.",
         )
         VeloxTextField(
             settings.gatewayResponsePath, { v -> vm.update { it.copy(gatewayResponsePath = v) } }, label = "Reply path (optional)",
@@ -359,7 +359,7 @@ private fun ProfileRow(profile: InstructionProfile, selected: Boolean, onClick: 
                     if (selected) { Spacer(Modifier.width(8.dp)); StatusBadge(true, "Active") }
                 }
                 Text(
-                    if (profile.builtin) "Built-in Velox assistant · accuracy first, short confirmations" else "${profile.content.length} characters · ${profile.content.trim().take(60).ifBlank { "empty" }}…",
+                    if (profile.builtin) "Built-in Jaanu assistant · accuracy first, short confirmations" else "${profile.content.length} characters · ${profile.content.trim().take(60).ifBlank { "empty" }}…",
                     style = MaterialTheme.typography.bodySmall, color = ext.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis,
                 )
             }

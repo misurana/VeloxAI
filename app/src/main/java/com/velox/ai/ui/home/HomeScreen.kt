@@ -348,7 +348,7 @@ fun HomeScreen(
 
 /* ───────────────────────────── pieces ───────────────────────────── */
 
-/** Pill under the orb: "VELOX OFF · TAP TO START" / "LISTENING…" – tap powers the agent on/off. */
+/** Pill under the orb: "JAANU OFF · TAP TO START" / "LISTENING…" – tap powers the agent on/off. */
 @Composable
 private fun StatusPill(text: String, active: Boolean, accent: Color, onClick: () -> Unit) {
     val ext = VeloxTheme.extended
