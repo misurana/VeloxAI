@@ -301,6 +301,7 @@ fun FloatingGlassNavBar(selected: String, onSelect: (String) -> Unit, hazeState:
                 .clip(RoundedCornerShape(NavBarCorner))
                 .then(
                     if (hazeState != null) Modifier.hazeChild(hazeState) {
+                        backgroundColor = glassTint
                         blurRadius = 22.dp
                         tints = listOf(HazeTint(glassTint.copy(alpha = if (dark) 0.42f else 0.50f)))
                         fallbackTint = HazeTint(glassTint.copy(alpha = if (dark) 0.70f else 0.78f))
