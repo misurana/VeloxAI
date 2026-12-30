@@ -1,3 +1,6 @@
+concurrency:
+  group: jaanu-apk-${{ github.ref }}
+  cancel-in-progress: true
 name: Build Jaanu APK
 on:
   push:
