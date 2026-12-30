@@ -410,7 +410,6 @@ class LiveVoiceEngine @Inject constructor(
         startIdleWatch()
     }
 
-    /** Audio thread: an utterance did not match the owner's voice print – it was silenced, tell the user. */
     private fun startIdleWatch() {
         idleJob?.cancel()
         idleJob = scope.launch {

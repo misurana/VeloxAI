@@ -69,7 +69,7 @@ class LiveAudioIO(
         if (!hasMicPermission) return false
         if (capturing.get()) return true
         val minBuf = AudioRecord.getMinBufferSize(SAMPLE_RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
-        val bufferBytes = maxOf(minBuf, CHUNK_BYTES * 4)
+        val bufferBytes = maxOf(minBuf, CHUNK_BYTES * 20)
         var rec = newRecord(MediaRecorder.AudioSource.VOICE_COMMUNICATION, bufferBytes)
         if (rec == null) rec = newRecord(MediaRecorder.AudioSource.MIC, bufferBytes)
         if (rec == null) { Log.w(TAG, "AudioRecord init failed"); return false }
@@ -81,13 +81,17 @@ class LiveAudioIO(
         captureThread = Thread({
             val owner = com.velox.ai.voice.OwnerVoice.gate(context, SAMPLE_RATE) { clip ->
                 if (capturing.get() && record === rec && System.currentTimeMillis() >= micMutedUntil) {
-                    onMicChunk(clip)
-                    onMicChunk(ByteArray(CHUNK_BYTES * 8))
+                    // Keep websocket frames small. Live's server VAD needs 900 ms of silence.
+                    for (i in clip.indices step CHUNK_BYTES) {
+                        if (!capturing.get() || record !== rec) break
+                        onMicChunk(clip.copyOfRange(i, minOf(i + CHUNK_BYTES, clip.size)))
+                    }
+                    if (capturing.get() && record === rec) onMicChunk(ByteArray(CHUNK_BYTES * 12))
                 }
             }
             val buf = ByteArray(CHUNK_BYTES)
             android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_URGENT_AUDIO)
-            while (capturing.get()) {
+            while (capturing.get() && record === rec) {
                 val n = runCatching { rec.read(buf, 0, CHUNK_BYTES) }.getOrDefault(-1)
                 if (n > 0) {
                     if (System.currentTimeMillis() < micMutedUntil) owner.reset()

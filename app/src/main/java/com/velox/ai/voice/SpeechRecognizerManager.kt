@@ -43,7 +43,7 @@ class SpeechRecognizerManager @Inject constructor(
     fun setStopOnly(value: Boolean) { stopOnly = value }
 
     @Synchronized fun start(languageTag: String) {
-        if (active || !OwnerVoice.registered(context)) return
+        if (active || !OwnerVoice.registered(context) || prefs.current.apiKey.isBlank()) return
         val previous = job
         job = scope.launch {
             previous?.join()

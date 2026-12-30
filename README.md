@@ -46,6 +46,18 @@
 
 ---
 
+## Owner voice preview · Android 1.20
+
+Voice input is locked until you register. Text chat remains available. Set a device PIN, pattern or password first. On first launch, choose **Set up my voice**, confirm your phone credential and allow the microphone. Record five four-second phrases and one separate check in a quiet room. Then add your own key in **Settings → Gemini API**. Start the agent. Use **Settings → Voice → Manage voice profile** to replace or remove your profile. Restart the agent afterwards.
+
+The profile is an encrypted vector on this phone. The app does not write enrollment recordings to disk. Standard and Live modes both wait for a brief pause and check the captured phrase locally before forwarding audio. Standard uses Gemini for transcription even if you configure a custom reasoning gateway. Each accepted phrase can incur API usage, including before a text-based wake-word check. Live can maintain an open connection while idle. Silence on rejection does not mean the microphone switches off.
+
+**Limits.** This is a convenience filter. The score threshold is provisional. Recordings, voice clones, similar speakers and overlapping speakers can pass. Quiet rooms work best. Very short answers like “yes” can be missed. Speak in phrases under 12 seconds and pause between them. Use on-screen confirmation for sensitive actions. Enrollment and real-world accuracy still need device validation.
+
+**Build.** Use JDK 17, Gradle 8.11.1 and Android SDK 35. Run `gradle :app:testDebugUnitTest :app:assembleDebug`. The first build downloads [sherpa-onnx Android 1.12.21](https://huggingface.co/csukuangfj/sherpa-onnx-libs/tree/main/android/aar) and the [3D-Speaker ERes2Net 16 kHz model](https://github.com/k2-fsa/sherpa-onnx/releases/tag/speaker-recongition-models). No speech model download on the device. Use the same signing key for updates.
+
+**Device acceptance checks.** In each mode, test an owner phrase, another person repeating it, alternating speakers, mixed speech, playback of the owner, microphone denial and profile removal. Check that rejected phrases cause no activation, transcript, history entry or audio upload. Verify that stop cancels pending capture, and that a restart preserves enrollment. Use test contacts and harmless commands. Measure false accepts and rejects before relying on the threshold.
+
 ## ✨ Highlights
 
 | | |
@@ -79,7 +91,7 @@
 ## 🧬 How it works
 
 ```
-speech ──► SpeechRecognizerManager ──► AgentOrchestrator ──► Gemini / custom gateway
+speech ──► OwnerGate ──► SpeechRecognizerManager ──► AgentOrchestrator ──► Gemini / custom gateway
                                           │  system prompt = Persona + memory + active skill
                                           ▼
                                      ToolExecutor ──► VeloxTools (29 tools)

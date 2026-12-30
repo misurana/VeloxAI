@@ -68,7 +68,7 @@ internal object OwnerVoice {
         val channel = AudioFormat.CHANNEL_IN_MONO
         val format = AudioFormat.ENCODING_PCM_16BIT
         val recorder = AudioRecord(MediaRecorder.AudioSource.VOICE_RECOGNITION, rate, channel, format,
-            maxOf(rate * 2, AudioRecord.getMinBufferSize(rate, channel, format)))
+            maxOf(rate * 4, AudioRecord.getMinBufferSize(rate, channel, format)))
         val buf = ByteArray(3200)
         try {
             recorder.startRecording()
