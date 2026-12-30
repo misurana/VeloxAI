@@ -1,3 +1,4 @@
+import java.net.URL
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -11,7 +12,36 @@ plugins {
 
 // No API key is embedded in the app: the user enters their own key in Settings → Gemini API.
 
+// Pack the model in the APK. No runtime model download or API key.
+val speakerDir = layout.buildDirectory.dir("ownerVoice")
+val speakerLib = speakerDir.map { it.file("sherpa-onnx-1.12.21.aar") }
+val speakerAssets = speakerDir.map { it.dir("assets") }
+val prepareVoice by tasks.registering {
+    val aar = speakerLib.get().asFile
+    val model = speakerAssets.get().file("owner.onnx").asFile
+    outputs.files(aar, model)
+    doLast {
+        fun fetch(destination: File, address: String) {
+            destination.parentFile.mkdirs()
+            val temp = File(destination.parentFile, destination.name + ".part")
+            val connection = URL(address).openConnection().apply {
+                connectTimeout = 30000
+                readTimeout = 120000
+            }
+            connection.getInputStream().use { stream -> temp.outputStream().use { stream.copyTo(it) } }
+            check(temp.length() > 1_000_000 && (connection.contentLengthLong < 0 || connection.contentLengthLong == temp.length()))
+            temp.copyTo(destination, overwrite = true)
+            temp.delete()
+        }
+        fetch(aar, "https://huggingface.co/csukuangfj/sherpa-onnx-libs/resolve/main/android/aar/sherpa-onnx-1.12.21.aar")
+        fetch(model, "https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-recongition-models/3dspeaker_speech_eres2net_base_sv_zh-cn_3dspeaker_16k.onnx")
+    }
+}
+tasks.named("preBuild") { dependsOn(prepareVoice) }
+
 android {
+    sourceSets["main"].assets.srcDir(speakerAssets)
+    androidResources { noCompress += "onnx" }
     namespace = "com.velox.ai"
     compileSdk = 35
 
@@ -19,8 +49,8 @@ android {
         applicationId = "com.velox.ai"
         minSdk = 24
         targetSdk = 35
-        versionCode = 20
-        versionName = "1.19.0"
+        versionCode = 21
+        versionName = "1.20.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables { useSupportLibrary = true }
         // No built-in key: the user enters their own Gemini API key in Settings.
@@ -69,6 +99,7 @@ kotlin {
 }
 
 dependencies {
+    implementation(files(speakerLib).builtBy(prepareVoice))
     val composeBom = platform(libs.androidx.compose.bom)
     implementation(composeBom)
     androidTestImplementation(composeBom)

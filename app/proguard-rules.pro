@@ -16,3 +16,5 @@
 
 # Security crypto
 -keep class com.google.crypto.tink.** { *; }
+
+-keep class com.k2fsa.sherpa.onnx.** { *; }
