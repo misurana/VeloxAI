@@ -28,7 +28,6 @@ import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.ui.platform.LocalContext
 import com.velox.ai.data.prefs.PremiumVoices
-import com.velox.ai.voice.PitchDetector
 import com.velox.ai.voice.EdgeVoices
 import com.velox.ai.voice.SarvamVoices
 import com.velox.ai.voice.TextToSpeechManager
@@ -703,35 +702,18 @@ private fun VoiceSection(settings: UserSettings, voices: List<android.speech.tts
         }
         HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.4f))
 
-        SectionLabel("Listening · noise & other voices (Live voice)")
-        SettingRow("Noise cancellation", "Suppresses fans, traffic and chatter before they reach the model.") {
-            VeloxSwitch(settings.noiseGate) { v -> vm.update { it.copy(noiseGate = v) } }
-        }
-        SettingRow(
-            title = "Only my voice",
-            subtitle = if (settings.voicePrintHz > 0f)
-                "My voice ≈ ${settings.voicePrintHz.toInt()} Hz (${PitchDetector.genderLabel(settings.voicePrintHz)}) · speech with another pitch is ignored – even while ${settings.assistantName} is talking"
-            else "Learn your voice once (3.5 s): anything that does not sound like you is then ignored",
-        ) {
-            VeloxSwitch(settings.voiceGate && settings.voicePrintHz > 0f, enabled = settings.voicePrintHz > 0f) { v -> vm.update { it.copy(voiceGate = v) } }
-        }
-        val enroll by vm.enroll.collectAsStateWithLifecycle()
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            when (val st = enroll) {
-                is SettingsViewModel.EnrollState.Running -> GlassChip("Listening… ${"%.1f".format(st.progress * 3.5f)} s – speak now", icon = Icons.Rounded.RecordVoiceOver, onClick = {})
-                else -> GradientButton(if (settings.voicePrintHz > 0f) "Learn my voice again" else "Teach my voice · 3.5 s", { vm.enrollVoice() }, height = 44.dp, icon = Icons.Rounded.RecordVoiceOver)
-            }
-            if (settings.voicePrintHz > 0f) GlassChip("Forget", onClick = { vm.clearVoicePrint() })
-        }
-        when (val st = enroll) {
-            is SettingsViewModel.EnrollState.Done -> Text("Saved · ≈ ${st.hz.toInt()} Hz (${PitchDetector.genderLabel(st.hz)}) – Live voice now ignores other people.", style = MaterialTheme.typography.bodySmall, color = ext.emerald)
-            is SettingsViewModel.EnrollState.Failed -> Text(st.message, style = MaterialTheme.typography.bodySmall, color = ext.rose)
-            else -> Unit
-        }
-        Text(
-            "Standard mode uses the phone's own speech recognition; the voice gate works in Live voice.",
-            style = MaterialTheme.typography.bodySmall, color = ext.textSecondary,
-        )
+        SectionLabel("Owner voice · Standard and Live")
+        var manage by remember { mutableStateOf(false) }
+        val ownerContext = LocalContext.current
+        val hasOwner = remember(manage) { com.velox.ai.voice.OwnerVoice.registered(ownerContext) }
+        Text(if (hasOwner) "Owner verification enabled. Unmatched speech is silently discarded."
+            else "Voice locked. Register your voice before using the microphone.")
+        GradientButton(if (hasOwner) "Manage voice profile" else "Teach my voice", {
+            vm.stopAgent()
+            manage = true
+        }, height = 48.dp)
+        if (manage) OwnerSetup { manage = false }
+        Text("Only accepted phrases go to Gemini. Use full phrases and pause between commands. Standard mode uses an extra Gemini request to transcribe each accepted phrase.")
         HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.4f))
 
         SectionLabel("Experimental · Live voice (gemini-3.8-live)")

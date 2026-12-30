@@ -237,6 +237,11 @@ class AgentForegroundService : Service() {
 
     private fun setListening(on: Boolean) {
         if (on) {
+            if (!com.velox.ai.voice.OwnerVoice.registered(this) || prefs.current.apiKey.isBlank()) {
+                state.setListening(false)
+                state.setStatus("Set up your voice and Gemini API key in Settings")
+                return
+            }
             if (!hasMic()) {
                 state.setListening(false)
                 state.setStatus("Microphone permission required")

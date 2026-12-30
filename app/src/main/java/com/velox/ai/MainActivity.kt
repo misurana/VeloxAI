@@ -74,7 +74,11 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
-                    VeloxRoot()
+                    val setup = androidx.compose.runtime.saveable.rememberSaveable {
+                        androidx.compose.runtime.mutableStateOf(!com.velox.ai.voice.OwnerVoice.registered(this@MainActivity))
+                    }
+                    if (setup.value) com.velox.ai.ui.settings.OwnerSetup { setup.value = false }
+                    else VeloxRoot()
                 }
             }
         }

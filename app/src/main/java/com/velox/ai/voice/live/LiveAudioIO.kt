@@ -32,8 +32,6 @@ class LiveAudioIO(
     private val onMicChunk: (ByteArray) -> Unit,
     private val onLevel: (Float) -> Unit,
     private val onSpeakingChange: (Boolean) -> Unit,
-    /** Optional microphone gate (noise floor + voice print); null = every chunk passes unchanged. */
-    private val gate: com.velox.ai.voice.VoiceGate? = null,
 ) {
     private val am: AudioManager = context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
 
@@ -81,16 +79,19 @@ class LiveAudioIO(
         capturing.set(true)
         rec.startRecording()
         captureThread = Thread({
+            val owner = com.velox.ai.voice.OwnerVoice.gate(context, SAMPLE_RATE) { clip ->
+                if (capturing.get() && record === rec && System.currentTimeMillis() >= micMutedUntil) {
+                    onMicChunk(clip)
+                    onMicChunk(ByteArray(CHUNK_BYTES * 8))
+                }
+            }
             val buf = ByteArray(CHUNK_BYTES)
             android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_URGENT_AUDIO)
             while (capturing.get()) {
                 val n = runCatching { rec.read(buf, 0, CHUNK_BYTES) }.getOrDefault(-1)
                 if (n > 0) {
-                    // Background noise and other people's speech are silenced here, before the model can hear them.
-                    val out = gate?.process(buf, n) ?: buf
-                    val len = if (gate == null) n else out.size
-                    onLevel(rms(out, len))
-                    if (System.currentTimeMillis() >= micMutedUntil) onMicChunk(out.copyOf(len))
+                    if (System.currentTimeMillis() < micMutedUntil) owner.reset()
+                    else owner.push(buf, n)
                 } else if (n < 0) {
                     Log.w(TAG, "AudioRecord read error $n"); break
                 }

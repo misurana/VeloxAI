@@ -387,8 +387,6 @@ class LiveVoiceEngine @Inject constructor(
             onMicChunk = { session.sendAudio(it) },
             onLevel = { state.setAmplitude(it) },
             onSpeakingChange = { state.setSpeaking(it) },
-            // Noise floor always (when on); the voice print additionally ignores other people's speech.
-            gate = com.velox.ai.voice.VoiceGate(LiveModels.SAMPLE_RATE, if (s.voiceGate) s.voicePrintHz else 0f, s.noiseGate) { onVoiceRejected() },
         ).also { audio = it }
         io.halfDuplex = s.halfDuplex
         // startCapture() is a no-op while already running, and re-opens the mic after a reconnect.
@@ -413,14 +411,6 @@ class LiveVoiceEngine @Inject constructor(
     }
 
     /** Audio thread: an utterance did not match the owner's voice print – it was silenced, tell the user. */
-    private fun onVoiceRejected() {
-        state.setStatus("Ignored · another voice is speaking")
-        scope.launch {
-            delay(2_500)
-            if (active.get() && state.listening.value) state.setStatus("Live · speak now")
-        }
-    }
-
     private fun startIdleWatch() {
         idleJob?.cancel()
         idleJob = scope.launch {

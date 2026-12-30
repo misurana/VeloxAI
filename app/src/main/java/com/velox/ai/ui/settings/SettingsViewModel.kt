@@ -285,37 +285,6 @@ class SettingsViewModel @Inject constructor(
     /** Which engine spoke last ("Gemini TTS · Enceladus", "Google voice · bn", "Device voice · bn-BD" …). */
     val lastEngine = tts.lastEngine
 
-    /** Voice-print enrolment: Idle → Running(progress 0..1) → Done / Failed. */
-    sealed interface EnrollState {
-        data object Idle : EnrollState
-        data class Running(val progress: Float) : EnrollState
-        data class Done(val hz: Float) : EnrollState
-        data class Failed(val message: String) : EnrollState
-    }
-    private val _enroll = MutableStateFlow<EnrollState>(EnrollState.Idle)
-    val enroll: StateFlow<EnrollState> = _enroll.asStateFlow()
-
-    /** Records ~3.5 s of the owner's voice and stores its pitch as the voice print (Live voice then ignores other speakers). */
-    fun enrollVoice() {
-        if (_enroll.value is EnrollState.Running) return
-        viewModelScope.launch(Dispatchers.IO) {
-            _enroll.value = EnrollState.Running(0f)
-            val result = runCatching {
-                com.velox.ai.voice.VoiceEnroller.enroll(appContext, 3.5f) { p -> _enroll.value = EnrollState.Running(p) }
-            }
-            result.onSuccess { v ->
-                prefs.update { it.copy(voicePrintHz = v.hz, voiceGate = true) }
-                _enroll.value = EnrollState.Done(v.hz)
-            }.onFailure { _enroll.value = EnrollState.Failed(it.message ?: "Could not learn the voice.") }
-        }
-    }
-
-    fun clearVoicePrint() {
-        _enroll.value = EnrollState.Idle
-        prefs.update { it.copy(voicePrintHz = 0f, voiceGate = false) }
-    }
-
-    fun resetEnrollState() { _enroll.value = EnrollState.Idle }
     /** Language tag the device engine cannot speak (e.g. "bn-BD") – shown with an install hint. */
     val missingLanguage = tts.missingLanguage
 
